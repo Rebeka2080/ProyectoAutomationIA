@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="card" aria-labelledby="login-title">
+        <h1 id="login-title" data-testid="login-title">Sign In</h1>
+
+        <form id="login-form" data-testid="login-form" novalidate>
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input
+              type="email"
+              id="login-email"
+              name="email"
+              data-testid="login-email"
+              autocomplete="username"
+            />
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              data-testid="login-password"
+              autocomplete="current-password"
+            />
+          </div>
+
+          <div class="field-inline">
+            <label class="checkbox">
+              <input
+                type="checkbox"
+                id="login-remember"
+                name="rememberMe"
+                data-testid="login-remember"
+              />
+              <span>Remember Me</span>
+            </label>
+          </div>
+
+          <button
+            type="submit"
+            id="login-submit"
+            data-testid="login-submit"
+            class="btn btn-primary"
+          >
+            Sign In
+          </button>
+
+          <div
+            id="error-message"
+            data-testid="error-message"
+            class="error"
+            role="alert"
+            aria-live="polite"
+            hidden
+          ></div>
+        </form>
+
+        <nav class="links" aria-label="Accesos alternativos">
+          <a href="/forgot-password.html" data-testid="link-forgot-password" class="link">
+            ¿Olvidaste tu contraseña?
+          </a>
+          <button
+            type="button"
+            data-testid="btn-forgot-password"
+            class="btn btn-ghost"
+            onclick="window.location.href='/forgot-password.html'"
+          >
+            Recover Password
+          </button>
+          <a href="/register.html" data-testid="link-register" class="link">
+            ¿No tienes cuenta? Regístrate aquí
+          </a>
+          <button
+            type="button"
+            data-testid="btn-register"
+            class="btn btn-ghost"
+            onclick="window.location.href='/register.html'"
+          >
+            Sign Up
+          </button>
+        </nav>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

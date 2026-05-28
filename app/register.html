@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="card" aria-labelledby="register-title">
+        <h1 id="register-title" data-testid="register-title">Sign Up</h1>
+
+        <form id="register-form" data-testid="register-form">
+          <div class="field">
+            <label for="register-email">Email</label>
+            <input type="email" id="register-email" name="email" data-testid="register-email" />
+          </div>
+
+          <div class="field">
+            <label for="register-password">Password</label>
+            <input
+              type="password"
+              id="register-password"
+              name="password"
+              data-testid="register-password"
+            />
+          </div>
+
+          <button type="submit" data-testid="register-submit" class="btn btn-primary" disabled>
+            Crear cuenta
+          </button>
+
+          <p class="hint">Placeholder: formulario de registro (fuera del alcance actual).</p>
+
+          <a href="/" data-testid="link-back-login" class="link">Volver a Sign In</a>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

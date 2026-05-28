@@ -1,0 +1,12 @@
+node_modules/
+dist/
+reports/
+.env
+*.log
+.DS_Store
+Thumbs.db
+playwright-report/
+test-results/
+*.tsbuildinfo
+.idea/
+.vscode/

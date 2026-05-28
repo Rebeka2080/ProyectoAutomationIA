@@ -1,0 +1,33 @@
+{
+  "user_active": {
+    "email": "usuario@example.com",
+    "password": "Password123!",
+    "status": "active",
+    "userData": {
+      "id": "u-001",
+      "email": "usuario@example.com",
+      "role": "user"
+    },
+    "token": "mock-jwt-user-active"
+  },
+  "user_locked": {
+    "email": "usuario_bloqueado@example.com",
+    "password": "Password123!",
+    "status": "locked"
+  },
+  "user_admin": {
+    "email": "admin@test.com",
+    "password": "AdminPass456!",
+    "status": "active",
+    "userData": {
+      "id": "u-002",
+      "email": "admin@test.com",
+      "role": "admin"
+    },
+    "token": "mock-jwt-user-admin"
+  },
+  "user_missing": {
+    "email": "inexistente@test.com",
+    "exists": false
+  }
+}

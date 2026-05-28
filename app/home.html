@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="card" aria-labelledby="home-title">
+        <h1 id="home-title" data-testid="home-title">Bienvenido</h1>
+        <p class="hint" data-testid="home-welcome">
+          Sesión iniciada correctamente. Acá iría el dashboard del usuario.
+        </p>
+        <p class="hint" data-testid="home-user-info"></p>
+        <button type="button" data-testid="btn-logout" class="btn btn-ghost">Cerrar sesión</button>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+
+        function getAuthTokenFromCookie() {
+          const match = document.cookie.match(/(?:^|;\s*)auth_token=([^;]*)/);
+          return match ? decodeURIComponent(match[1]) : '';
+        }
+
+        function hasValidSession() {
+          try {
+            const raw =
+              sessionStorage.getItem('userData') || localStorage.getItem('userData');
+            if (!raw) return false;
+            const data = JSON.parse(raw);
+            if (!data || !data.email) return false;
+            const token = getAuthTokenFromCookie();
+            return Boolean(token && token.length > 0);
+          } catch (_) {
+            return false;
+          }
+        }
+
+        if (!hasValidSession()) {
+          window.location.replace('/');
+          return;
+        }
+
+        try {
+          const raw =
+            sessionStorage.getItem('userData') || localStorage.getItem('userData');
+          if (raw) {
+            const data = JSON.parse(raw);
+            const info = document.querySelector('[data-testid="home-user-info"]');
+            if (info) {
+              info.textContent = 'Usuario: ' + data.email + ' (rol: ' + data.role + ')';
+            }
+          }
+        } catch (_) {
+          /* no-op */
+        }
+
+        const logout = document.querySelector('[data-testid="btn-logout"]');
+        if (logout) {
+          logout.addEventListener('click', function () {
+            sessionStorage.clear();
+            localStorage.clear();
+            document.cookie = 'auth_token=; Max-Age=0; path=/';
+            window.location.href = '/';
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

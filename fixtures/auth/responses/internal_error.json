@@ -1,0 +1,7 @@
+{
+  "status": 500,
+  "body": {
+    "code": "AUTH_500",
+    "message": "AUTH_500: Internal error"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "body": {
+    "token": "mock-jwt-user-active",
+    "userData": {
+      "id": "u-001",
+      "email": "usuario@example.com",
+      "role": "user"
+    },
+    "redirectUrl": "/home.html"
+  }
+}

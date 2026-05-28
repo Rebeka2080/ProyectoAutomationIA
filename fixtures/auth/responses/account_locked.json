@@ -1,0 +1,7 @@
+{
+  "status": 403,
+  "body": {
+    "code": "AUTH_003",
+    "message": "AUTH_003: Account locked"
+  }
+}
